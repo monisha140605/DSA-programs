@@ -59,3 +59,10 @@ void displayPage()
 {    
   printf("Current webpage: %s\n", current); 
 }
+
+
+Output:- Visited: Google
+Current page: Home
+Visited: GitHub
+No forward webpage!
+Current webpage: Google
