@@ -1,0 +1,62 @@
+#include <stdio.h>
+#define SIZE 10
+int main()
+{
+    int hash[SIZE];
+    int n, key, search;
+    int index, i, found = 0;
+
+    for(i = 0; i < SIZE; i++)
+        hash[i] = -1;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    printf("Enter elements:\n");
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &key);
+
+        index = key % SIZE;
+
+        while(hash[index] != -1)
+        {
+            index = (index + 1) % SIZE;
+        }
+
+        hash[index] = key;
+    }
+
+    printf("Enter element to search: ");
+    scanf("%d", &search);
+
+    index = search % SIZE;
+
+    for(i = 0; i < SIZE; i++)
+    {
+        if(hash[index] == search)
+        {
+            found = 1;
+            break;
+        }
+
+        if(hash[index] == -1)
+            break;
+
+        index = (index + 1) % SIZE;
+    }
+
+    if(found)
+        printf("Element found at index %d", index);
+    else
+        printf("Element not found");
+
+    return 0;
+}
+
+Output:- Enter number of elements: 5
+Enter elements:
+23 43 13 27 37
+Enter element to search: 13
+Element found at index 5
