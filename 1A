@@ -1,0 +1,61 @@
+#include <stdio.h> 
+#include <string.h> 
+#define MAX 50 
+char backStack[MAX][100];
+char forwardStack[MAX][100]; 
+int backTop = -1;
+int forwardTop = -1;
+ char current[100] = "Home"; 
+// PUSH operation 
+void push(char stack[MAX][100], int *top, char page[]) 
+{ 
+    if (*top < MAX - 1) 
+    { 
+        strcpy(stack[++(*top)], page); 
+    } 
+} 
+// POP operation
+ void pop(char stack[MAX][100], int *top, char page[]) 
+{   
+  if (*top >= 0) 
+    {         
+        strcpy(page, stack[(*top)--]); 
+    } 
+} 
+// Visit a new webpage
+ void visitPage(char page[]) 
+{    
+ push(backStack, &backTop, current);    
+ forwardTop = -1;    
+ strcpy(current, page);     
+printf("Visited: %s\n", current); 
+} 
+// Back navigation void goBack() 
+{ 
+    if (backTop == -1) 
+    { 
+        printf("No previous webpage!\n"); 
+        return; 
+    } 
+   push(forwardStack, &forwardTop, current);    
+ pop(backStack, &backTop, current);    
+ printf("Current page: %s\n", current); 
+} 
+ 
+// Forward navigation
+ void goForward() 
+{   
+  if (forwardTop == -1) 
+    { 
+        printf("No forward webpage!\n"); 
+        return; 
+    } 
+    push(backStack, &backTop, current);   
+    pop(forwardStack, &forwardTop, current);      
+    printf("Current page: %s\n", current); 
+} 
+// Display current webpage 
+void displayPage()
+{    
+  printf("Current webpage: %s\n", current); 
+}
