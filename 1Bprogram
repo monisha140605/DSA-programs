@@ -1,0 +1,77 @@
+#include <stdio.h> 
+#define MAX 5 
+ 
+int queue[MAX]; 
+int front = -1, rear = -1; 
+ 
+// Enqueue Function void enqueue()
+ {    
+    int choice; 
+ 
+    if (rear == MAX - 1) 
+    {         
+      printf("Queue is Full");        
+      return; 
+    } 
+ 
+ printf("\n1. Pizza");  
+  printf("\n2. Burger");   
+  printf("\n3. Dosa"); 
+  printf("\n4. Sandwich"); 
+  printf("\nEnter food choice: ");   
+ scanf("%d", &choice); 
+ 
+    if (choice < 1 || choice > 4) 
+    {      
+       printf("Invalid choice");          
+      return; 
+    } 
+ 
+    if (front == -1)        
+    front = 0; 
+ 
+    queue[++rear] = choice; 
+ 
+    printf("Order placed successfully"); 
+} 
+ 
+// Dequeue Function void dequeue()
+ {     
+    if (front == -1) 
+    { 
+        printf("No pending orders");        
+        return; 
+    } 
+ 
+    printf("Completed Order: "); 
+ 
+    switch (queue[front]) 
+    {        
+      case 1: printf("Pizza"); break;         
+      case 2: printf("Burger"); break;       
+      case 3: printf("Dosa"); break;         
+      case 4: printf("Sandwich"); break; 
+    } 
+ 
+    front++; 
+ 
+    if (front > rear)        
+       front = rear = -1; 
+} 
+ 
+// Display Function void display() 
+{ 
+    int i; 
+ 
+    if (front == -1) 
+    {        
+       printf("No orders available");         
+       return; 
+    } 
+ 
+    printf("\nPending Orders:"); 
+ 
+    for (i = front; i <= rear; i++) 
+    {         printf("\n%d", queue[i]); 
+    } 
+}
