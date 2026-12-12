@@ -1,0 +1,107 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node
+{
+    int data, npl;
+    struct Node *left, *right;
+};
+
+int npl(struct Node *p)
+{
+    return p == NULL ? -1 : p->npl;
+}
+
+struct Node* create(int x)
+{
+    struct Node *p = malloc(sizeof(struct Node));
+    p->data = x;
+    p->npl = 0;
+    p->left = p->right = NULL;
+    return p;
+}
+
+struct Node* merge(struct Node *a, struct Node *b)
+{
+    struct Node *temp;
+
+    if(a == NULL) return b;
+    if(b == NULL) return a;
+
+    if(a->data > b->data)
+    {
+        temp = a;
+        a = b;
+        b = temp;
+    }
+
+    a->right = merge(a->right, b);
+
+    if(npl(a->left) < npl(a->right))
+    {
+        temp = a->left;
+        a->left = a->right;
+        a->right = temp;
+    }
+
+    a->npl = npl(a->right) + 1;
+    return a;
+}
+
+struct Node* deleteMin(struct Node *root)
+{
+    struct Node *temp;
+
+    if(root == NULL)
+    {
+        printf("Tree is empty\n");
+        return NULL;
+    }
+
+    printf("Deleted element: %d\n", root->data);
+
+    temp = merge(root->left, root->right);
+    free(root);
+
+    return temp;
+}
+
+void display(struct Node *root)
+{
+    if(root != NULL)
+    {
+        printf("%d ", root->data);
+        display(root->left);
+        display(root->right);
+    }
+}
+
+int main()
+{
+    struct Node *root = NULL;
+    int n, x, i;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    for(i = 0; i < n; i++)
+    {
+        scanf("%d", &x);
+        root = merge(root, create(x));
+    }
+
+    printf("Before deletion: ");
+    display(root);
+
+    root = deleteMin(root);
+
+    printf("After deletion: ");
+    display(root);
+
+    return 0;
+}
+
+Output:- Enter number of nodes: 7
+Enter node values:
+50 30 70 20 40 60 80
+Inorder Traversal: 20 30 40 50 60 70 80
